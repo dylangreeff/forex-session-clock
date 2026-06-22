@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Market Session Clock</title>
+  <meta name="description" content="A live clock showing which forex trading sessions — Sydney, Tokyo, London, New York — are currently open, with countdowns to the next open or close." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1 class="head__title">Forex Session <span class="accent">Clock</span></h1>
+      <p class="head__sub">Which markets are open right now</p>
+
+      <div class="clocks">
+        <div class="clock">
+          <span class="clock__label">Your time</span>
+          <span class="clock__value" id="localTime">--:--:--</span>
+          <span class="clock__zone" id="localZone">&nbsp;</span>
+        </div>
+        <div class="clock">
+          <span class="clock__label">UTC</span>
+          <span class="clock__value" id="utcTime">--:--:--</span>
+          <span class="clock__zone">Coordinated Universal Time</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="sessions" id="sessions" aria-live="polite">
+      <!-- Session cards injected by JS -->
+    </section>
+
+    <p class="note">
+      Sessions are based on each financial centre's standard business hours and adjust for
+      daylight saving automatically. Forex is a 24‑hour over‑the‑counter market — these windows
+      reflect when the major centres are most active, not hard open/close bells.
+    </p>
+  </main>
+
+  <footer class="footer">
+    <p>Built by Dylan Greeff · <a href="https://github.com/dylangreeff" target="_blank" rel="noopener">GitHub ↗</a></p>
+  </footer>
+
+  <script src="js/clock.js"></script>
+</body>
+</html>
